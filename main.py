@@ -14,7 +14,7 @@ import ctypes
 import winreg
 
 try:
-    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("my.streamdeck.app.v1")
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("tapviro.app.v1")
 except Exception:
     pass
 
@@ -32,11 +32,20 @@ except ImportError:
     keyboard = None
 
 
+# 예전 이름(MyStreamDeck/MyCustomStreamDeck)으로 등록된 자동 시작 값 이름
+LEGACY_APP_NAMES = ("MyCustomStreamDeck", "MyStreamDeck")
+
+
 def set_autostart(enable=True):
     key_path = r"Software\Microsoft\Windows\CurrentVersion\Run"
-    app_name = "MyCustomStreamDeck"
+    app_name = "Tapviro"
     try:
         key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_ALL_ACCESS)
+        for legacy_name in LEGACY_APP_NAMES:
+            try:
+                winreg.DeleteValue(key, legacy_name)
+            except FileNotFoundError:
+                pass
         if enable:
             # 파이썬 스크립트 또는 빌드된 exe의 절대 경로 확보
             if getattr(sys, 'frozen', False):
@@ -582,7 +591,7 @@ class CustomButton(QPushButton):
         elif path_str == "special:macro":
             subprocess.Popen(["notepad.exe"])
             time.sleep(1)
-            pyautogui.write("Hello! This is my Stream Deck Macro.", interval=0.05)
+            pyautogui.write("Hello! This is my Tapviro macro.", interval=0.05)
             pyautogui.press("enter")
         elif path_str == "special:vol_up":
             pyautogui.press('volumeup')
@@ -948,10 +957,10 @@ class CustomButton(QPushButton):
             self.main_app.save_settings()
 
 
-class StreamDeckApp(QMainWindow):
+class TapviroApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("나만의 스트림덱") 
+        self.setWindowTitle("Tapviro")
         self.setMinimumSize(320, 320) 
         if os.path.exists("icon.png"):
             self.setWindowIcon(QIcon("icon.png"))
@@ -1102,7 +1111,7 @@ class StreamDeckApp(QMainWindow):
         self.tray_icon.setIcon(QIcon("icon.png"))
         
         tray_menu = QMenu(self)
-        show_action = QAction("스트림덱 열기", self)
+        show_action = QAction("Tapviro 열기", self)
         show_action.triggered.connect(self.show)
         
         # 완전히 종료할 때만 자동 실행 레지스트리 제거
@@ -1450,7 +1459,7 @@ class StreamDeckApp(QMainWindow):
                 self.stacked_widget.setCurrentIndex(page_idx)
 
     def export_settings(self):
-        file_path, _ = QFileDialog.getSaveFileName(self, "설정 백업 내보내기", "streamdeck_backup.json", "JSON 파일 (*.json)")
+        file_path, _ = QFileDialog.getSaveFileName(self, "설정 백업 내보내기", "tapviro_backup.json", "JSON 파일 (*.json)")
         if file_path:
             try:
                 with open(file_path, "w", encoding="utf-8") as f:
@@ -1480,7 +1489,7 @@ class StreamDeckApp(QMainWindow):
         event.ignore() 
         self.hide()    
         self.tray_icon.showMessage(
-            "나만의 스트림덱",
+            "Tapviro",
             "프로그램이 백그라운드에서 실행 중입니다.\n트레이 아이콘을 더블클릭하면 다시 열립니다.",
             QSystemTrayIcon.Information,
             2000 
@@ -1837,6 +1846,6 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
     
-    window = StreamDeckApp()
+    window = TapviroApp()
     window.show()
     sys.exit(app.exec())

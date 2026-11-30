@@ -1,0 +1,26 @@
+# Tapviro (탭비로) — 의존성 / dependencies
+# 대상 환경: Windows 10/11, Python 3.10 이상 (PySide6 6.12 기준 requires_python >=3.10,<3.16)
+# 설치: pip install -r requirements.txt
+#
+# 표준 라이브러리(설치 불필요): sys, subprocess, webbrowser, time, json, os, math,
+#                              shutil, threading, ctypes, winreg
+#   - ctypes, winreg는 Windows 전용 표준 모듈이라 별도 설치가 필요 없습니다.
+
+# GUI 프레임워크 — 코드가 쓰는 모듈은 QtCore / QtGui / QtWidgets 뿐입니다.
+# Essentials만으로 충분하고 용량이 훨씬 작습니다.
+PySide6-Essentials==6.12.0
+# 위 대신 전체 패키지를 쓰려면 아래 한 줄로 바꿔도 동작합니다(Addons·WebEngine·Pdf 포함, 설치 용량 큼).
+# PySide6==6.12.0
+
+# 마우스·키보드 자동화 (볼륨/미디어 키, 단축키 실행, 텍스트 매크로)
+PyAutoGUI==0.9.54
+
+# 텍스트 매크로의 클립보드 복사
+pyperclip==1.11.0
+
+# main.py 상단에서 import pygetwindow as gw (현재 코드에서 사용되지 않지만 import문이 있어 설치 필요)
+# -> import문을 지우면 이 줄은 없어도 됩니다(PyAutoGUI가 Windows에서 자동으로 함께 설치).
+pygetwindow==0.0.9
+
+# 전역 단축키 등록/녹화 (선택 기능이지만 없으면 단축키 기능이 비활성화됩니다)
+keyboard==0.13.5

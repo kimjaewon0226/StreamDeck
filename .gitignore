@@ -40,9 +40,17 @@ Desktop.ini
 # Logs
 *.log
 
-# MyStreamDeck executable files
-/MyStreamDeck.exe
+# Tapviro executable files
+/Tapviro.exe
 /main.exe
 
 # PyInstaller bundled dependencies
 /_internal/
+
+# User runtime data (app creates and rewrites these next to the program)
+/settings.json
+/icons/
+/backgrounds/
+
+# Local backup / export files
+*_backup.json
